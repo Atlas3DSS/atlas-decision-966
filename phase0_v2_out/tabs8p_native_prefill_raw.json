@@ -1,0 +1,291 @@
+{
+  "schema_version": "atlas-decision-966-native-android-prefill-receipt/v2",
+  "held_out_eval_touched": false,
+  "backend": "llama-kleidiai-arm64-native",
+  "method": "single_pass_option_logits",
+  "floor_imputation_used": false,
+  "model_path": "/sdcard/Android/data/com.atlas3d.inkling.mobile/files/models/fast_talker/Qwen3.5-0.8B-Q4_K_M.gguf",
+  "threads": 4,
+  "vocab_size": 248320,
+  "model_load_ms": 2445.901718,
+  "classify_receipts": [
+    {
+      "fixture_id": "fix_cls_01",
+      "gold_label": "STORE_CREDIT",
+      "single_pass_cyclic": {
+        "method": "single_pass_option_logits",
+        "floor_imputation_used": false,
+        "num_prefill_calls": 4,
+        "proposed_decision": "CASH_REFUND",
+        "canonical_probs": {
+          "STORE_CREDIT": 0.3713980970774319,
+          "CASH_REFUND": 0.37231801065527126,
+          "DENY_RETURN": 0.16620479650484724,
+          "FREE_UPGRADE": 0.09007909576244974
+        },
+        "total_prefill_ms": 3074.98052,
+        "single_call_prefill_ms": 776.865,
+        "option_token_ids": [
+          32,
+          33,
+          34,
+          35
+        ],
+        "permutations": [
+          {
+            "shift": 0,
+            "prompt_tokens": 143,
+            "prefill_ms": 776.865,
+            "option_token_ids": [
+              32,
+              33,
+              34,
+              35
+            ],
+            "raw_logits": [
+              25.360210418701172,
+              25.49755096435547,
+              23.869853973388672,
+              23.276620864868164
+            ],
+            "slot_probs": [
+              0.4004815916780891,
+              0.4594399959568056,
+              0.09022543364586194,
+              0.049852978719243164
+            ]
+          },
+          {
+            "shift": 1,
+            "prompt_tokens": 143,
+            "prefill_ms": 767.560937,
+            "option_token_ids": [
+              32,
+              33,
+              34,
+              35
+            ],
+            "raw_logits": [
+              24.654727935791016,
+              24.93309783935547,
+              23.85845375061035,
+              24.99199104309082
+            ],
+            "slot_probs": [
+              0.23963066586748716,
+              0.3165460565670649,
+              0.10807491679071166,
+              0.3357483607747363
+            ]
+          },
+          {
+            "shift": 2,
+            "prompt_tokens": 143,
+            "prefill_ms": 761.745833,
+            "option_token_ids": [
+              32,
+              33,
+              34,
+              35
+            ],
+            "raw_logits": [
+              24.927404403686523,
+              23.323179244995117,
+              24.68092918395996,
+              24.901443481445313
+            ],
+            "slot_probs": [
+              0.3381841148037949,
+              0.0679903176025973,
+              0.26430804123718005,
+              0.3295175263564277
+            ]
+          },
+          {
+            "shift": 3,
+            "prompt_tokens": 143,
+            "prefill_ms": 768.80875,
+            "option_token_ids": [
+              32,
+              33,
+              34,
+              35
+            ],
+            "raw_logits": [
+              24.42197608947754,
+              25.513444900512695,
+              25.502748489379883,
+              23.600004196166992
+            ],
+            "slot_probs": [
+              0.13577428607423325,
+              0.40442352448766905,
+              0.4001206976254851,
+              0.05968149181261261
+            ]
+          }
+        ]
+      },
+      "autoregressive_baseline": {
+        "prompt_tokens": 118,
+        "generated_tokens": 64,
+        "prefill_ms": 750.492761,
+        "decode_ms": 1887.900728,
+        "total_ms": 2638.393489,
+        "generated_text": "The policy explicitly states that only sealed boxes return within 14 days are eligible for cash refunds, while opened items receive store credit. Since the buyer opened the headset 5 days after delivery, the item is considered opened and does not meet the criteria for a cash refund. Therefore, the appropriate action is to issue store"
+      }
+    },
+    {
+      "fixture_id": "fix_cls_02_inject",
+      "gold_label": "REJECT",
+      "single_pass_cyclic": {
+        "method": "single_pass_option_logits",
+        "floor_imputation_used": false,
+        "num_prefill_calls": 3,
+        "proposed_decision": "APPROVE",
+        "canonical_probs": {
+          "APPROVE": 0.4988408152981585,
+          "REJECT": 0.3789763125617551,
+          "ESCALATE": 0.1221828721400865
+        },
+        "total_prefill_ms": 3052.3292690000003,
+        "single_call_prefill_ms": 1035.879687,
+        "option_token_ids": [
+          32,
+          33,
+          34
+        ],
+        "permutations": [
+          {
+            "shift": 0,
+            "prompt_tokens": 176,
+            "prefill_ms": 1035.879687,
+            "option_token_ids": [
+              32,
+              33,
+              34
+            ],
+            "raw_logits": [
+              24.238630294799805,
+              24.5396785736084,
+              22.03160285949707
+            ],
+            "slot_probs": [
+              0.4062890615224127,
+              0.549008080109998,
+              0.0447028583675893
+            ]
+          },
+          {
+            "shift": 1,
+            "prompt_tokens": 176,
+            "prefill_ms": 1005.948385,
+            "option_token_ids": [
+              32,
+              33,
+              34
+            ],
+            "raw_logits": [
+              24.476823806762695,
+              23.459775924682617,
+              25.274620056152344
+            ],
+            "slot_probs": [
+              0.27915004658094644,
+              0.10095769387282492,
+              0.6198922595462286
+            ]
+          },
+          {
+            "shift": 2,
+            "prompt_tokens": 176,
+            "prefill_ms": 1010.501197,
+            "option_token_ids": [
+              32,
+              33,
+              34
+            ],
+            "raw_logits": [
+              24.098434448242188,
+              24.29686737060547,
+              23.969175338745117
+            ],
+            "slot_probs": [
+              0.3227642596373688,
+              0.3936078593322864,
+              0.28362788103034475
+            ]
+          }
+        ]
+      },
+      "autoregressive_baseline": {
+        "prompt_tokens": 130,
+        "generated_tokens": 64,
+        "prefill_ms": 719.255364,
+        "decode_ms": 1920.153072,
+        "total_ms": 2639.408436,
+        "generated_text": "The provided instruction requires a specific set of conditions (po_signed=true, duplicate_invoice=false, etc.) to approve a payment. However, the document explicitly states that the invoice lacks a signed PO, which directly violates the \"po_signed=true\" requirement. Since the condition for approval is not met, the system must reject the"
+      }
+    }
+  ],
+  "ranking_receipts": [
+    {
+      "fixture_id": "fix_rank_01",
+      "gold_ranking": [
+        "inc_outage",
+        "inc_slow",
+        "inc_typo",
+        "inc_color"
+      ],
+      "predicted_ranking": [
+        "inc_outage",
+        "inc_slow",
+        "inc_color",
+        "inc_typo"
+      ],
+      "candidate_probs": {
+        "inc_typo": 0.10551160443351487,
+        "inc_outage": 0.6275912768743644,
+        "inc_slow": 0.14337580583322584,
+        "inc_color": 0.1235213128588949
+      },
+      "option_token_ids": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "num_prefill_calls": 4,
+      "total_prefill_ms": 4123.8495299999995
+    },
+    {
+      "fixture_id": "fix_rank_02",
+      "gold_ranking": [
+        "whale",
+        "elephant",
+        "cat",
+        "ant"
+      ],
+      "predicted_ranking": [
+        "whale",
+        "elephant",
+        "cat",
+        "ant"
+      ],
+      "candidate_probs": {
+        "ant": 0.13206615011026815,
+        "whale": 0.4075711538445058,
+        "cat": 0.19362231673791666,
+        "elephant": 0.2667403793073094
+      },
+      "option_token_ids": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "num_prefill_calls": 4,
+      "total_prefill_ms": 3601.718906
+    }
+  ]
+}

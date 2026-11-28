@@ -1,0 +1,13 @@
+# Raw datasets, rendered media, compiled ARM64 artifacts, and runtime SQLite DBs
+# (Reproducible via src/build_phase0_manifests_v2.py & src/build_disposable_v3_bundle.py)
+datasets/
+manifests/*.jsonl
+manifests_v2/*.jsonl
+phase0_v2_out/arm64_native/
+*.sqlite3
+*.so
+*.wav
+*.png
+__pycache__/
+*.pyc
+.DS_Store

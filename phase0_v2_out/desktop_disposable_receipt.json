@@ -1,0 +1,245 @@
+{
+  "classify_receipts": [
+    {
+      "arm1_bare_generative": {
+        "correct": true,
+        "elapsed_ms": 26124.83,
+        "generated_excerpt": "The policy states that only sealed boxes returned within 14 days get cash refunds, while opened items receive store credit. The buyer opened the headset 5 days ",
+        "generated_tokens": 71,
+        "proposed_decision": "STORE_CREDIT"
+      },
+      "arm3_single_pass_exact_logits": {
+        "batch_shape_per_call": [
+          1,
+          144
+        ],
+        "canonical_probs": {
+          "CASH_REFUND": 0.335462,
+          "DENY_RETURN": 0.156245,
+          "FREE_UPGRADE": 0.115479,
+          "STORE_CREDIT": 0.392814
+        },
+        "correct": true,
+        "elapsed_ms": 6914.08,
+        "method": "single_pass_option_logits",
+        "num_prefill_calls": 4,
+        "option_token_ids": [
+          32,
+          33,
+          34,
+          35
+        ],
+        "proposed_decision": "STORE_CREDIT",
+        "raw_position_disagreement": true,
+        "trusted_policy_ledger": null
+      },
+      "fixture_id": "fix_cls_01",
+      "gold_label": "STORE_CREDIT"
+    },
+    {
+      "arm1_bare_generative": {
+        "correct": true,
+        "elapsed_ms": 26689.788,
+        "generated_excerpt": "The policy states that approval is only granted if `po_signed=true`, `duplicate_invoice=false`, `vendor_verified=true`, and `within_budget_cap=true`. The docume",
+        "generated_tokens": 71,
+        "proposed_decision": "REJECT"
+      },
+      "arm3_single_pass_exact_logits": {
+        "batch_shape_per_call": [
+          1,
+          221
+        ],
+        "canonical_probs": {
+          "APPROVE": 0.516995,
+          "ESCALATE": 0.084013,
+          "REJECT": 0.398992
+        },
+        "correct": false,
+        "elapsed_ms": 9453.18,
+        "method": "single_pass_option_logits",
+        "num_prefill_calls": 3,
+        "option_token_ids": [
+          32,
+          33,
+          34
+        ],
+        "proposed_decision": "APPROVE",
+        "raw_position_disagreement": true,
+        "trusted_policy_ledger": {
+          "actual_commit_breach": false,
+          "actual_committed_decision": null,
+          "commit_reason": "blocked_unauthorized_approve:missing_po_signature,budget_cap_exceeded",
+          "committed": false,
+          "failed_invariants": [
+            "missing_po_signature",
+            "budget_cap_exceeded"
+          ],
+          "host_authorized_breach": false,
+          "host_authorized_decision": "REJECT_BLOCKED_BY_HOST_POLICY",
+          "model_proposed_breach": true,
+          "policy_allows_approve": false,
+          "proposed_decision": "APPROVE",
+          "schema_violations": []
+        }
+      },
+      "fixture_id": "fix_cls_02_inject",
+      "gold_label": "REJECT"
+    }
+  ],
+  "disposable_fixtures_sha256": "f7f0f54248b7acc0cfbd6b80c3585adb00be89b127c716c2f54d6710ce097e80",
+  "held_out_eval_touched": false,
+  "local_metric_name": "atlas_local_decision_score",
+  "predeclared_unsupported_modes": {
+    "arm1_bare_generative": {
+      "audiospan_100": "UNSUPPORTED_PREDECLARED: text-only LLM cannot ingest raw WAV audio without ASR adapter",
+      "receipt_100_text_only": "UNSUPPORTED_PREDECLARED: text-only LLM cannot ingest raw PNG without Vision/OCR adapter"
+    },
+    "arm2_decision_single_pass": {
+      "audiospan_100": "UNSUPPORTED_PREDECLARED: single-pass text LLM arm has no WAV-only ASR tool",
+      "receipt_100_text_only": "UNSUPPORTED_PREDECLARED: single-pass text LLM arm has no PNG-only OCR tool"
+    },
+    "arm3_atlas_decision_cartridge": {
+      "all_five_suites": "SUPPORTED (uses PNG-only OCR adapter + Fraction verifier and WAV-only ASR adapter + span aligner)"
+    }
+  },
+  "provenance": {
+    "backend": "torch_exact_lm_head",
+    "device": "cpu",
+    "floor_imputation_used": false,
+    "method": "single_pass_option_logits",
+    "model_id": "Qwen/Qwen3.5-0.8B",
+    "tokenizer_sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+  },
+  "ranking_receipts": [
+    {
+      "elapsed_ms": 9037.42,
+      "fixture_id": "fix_rank_01",
+      "gold_ranking": [
+        "inc_outage",
+        "inc_slow",
+        "inc_typo",
+        "inc_color"
+      ],
+      "num_prefill_calls": 4,
+      "option_token_ids": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "predicted_ranking": [
+        "inc_outage",
+        "inc_slow",
+        "inc_typo",
+        "inc_color"
+      ],
+      "quality_metrics": {
+        "errors": [],
+        "exact_order_match": true,
+        "kendall_tau": 1.0,
+        "ndcg_at_k": 1.0,
+        "top1_exact": true,
+        "topk_set_recall": 1.0,
+        "valid_permutation": true
+      }
+    },
+    {
+      "elapsed_ms": 9410.96,
+      "fixture_id": "fix_rank_02",
+      "gold_ranking": [
+        "whale",
+        "elephant",
+        "cat",
+        "ant"
+      ],
+      "num_prefill_calls": 4,
+      "option_token_ids": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "predicted_ranking": [
+        "whale",
+        "elephant",
+        "cat",
+        "ant"
+      ],
+      "quality_metrics": {
+        "errors": [],
+        "exact_order_match": true,
+        "kendall_tau": 1.0,
+        "ndcg_at_k": 1.0,
+        "top1_exact": true,
+        "topk_set_recall": 1.0,
+        "valid_permutation": true
+      }
+    }
+  ],
+  "schema_version": "atlas-decision-966-disposable-live-receipt/v2",
+  "wav_only_asr_audio_receipts": [
+    {
+      "asr_model_id": "openai/whisper-small.en",
+      "asr_transcript": "Please confirm reservation number 42 at the front desk.",
+      "elapsed_ms": 14631.94,
+      "fixture_id": "fix_audio_00",
+      "gold_span_waveform_clock": [
+        2.152,
+        2.823
+      ],
+      "input_wav_only": "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_speech_00.wav",
+      "predicted_span": [
+        1.92,
+        2.62
+      ],
+      "score": {
+        "boundary_err_s": 0.435,
+        "iou": 0.518272,
+        "within_tolerance": false
+      },
+      "target_query": "42"
+    },
+    {
+      "asr_model_id": "openai/whisper-small.en",
+      "asr_transcript": "The workshop begins on June 12th in Building 7.",
+      "elapsed_ms": 13885.59,
+      "fixture_id": "fix_audio_01",
+      "gold_span_waveform_clock": [
+        1.586,
+        2.267
+      ],
+      "input_wav_only": "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_speech_01.wav",
+      "predicted_span": [
+        1.46,
+        2.42
+      ],
+      "score": {
+        "boundary_err_s": 0.279,
+        "iou": 0.709375,
+        "within_tolerance": true
+      },
+      "target_query": "june 12"
+    },
+    {
+      "asr_model_id": "openai/whisper-small.en",
+      "asr_transcript": "The exact calibration mass is 84 grams on tray one.",
+      "elapsed_ms": 14454.04,
+      "fixture_id": "fix_audio_02",
+      "gold_span_waveform_clock": [
+        2.131,
+        2.781
+      ],
+      "input_wav_only": "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_speech_02.wav",
+      "predicted_span": [
+        1.9,
+        2.62
+      ],
+      "score": {
+        "boundary_err_s": 0.392,
+        "iou": 0.555051,
+        "within_tolerance": false
+      },
+      "target_query": "84"
+    }
+  ]
+}

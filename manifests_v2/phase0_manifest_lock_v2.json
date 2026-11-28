@@ -1,0 +1,137 @@
+{
+  "disposable_fixtures": {
+    "bytes": 5813,
+    "path": "/mnt/storage/atlas_decision_966/manifests_v2/disposable_fixtures.json",
+    "sha256": "f7f0f54248b7acc0cfbd6b80c3585adb00be89b127c716c2f54d6710ce097e80"
+  },
+  "preserves_v1_lock": "/mnt/storage/atlas_decision_966/manifests/phase0_manifest_lock.json",
+  "schema_version": "atlas-decision-966-phase0-manifests/v2",
+  "seed": 20261128,
+  "strict_disjoint_calib_eval": true,
+  "suites": {
+    "audiospan_100": {
+      "calib": {
+        "bytes": 22890,
+        "path": "/mnt/storage/atlas_decision_966/manifests_v2/audiospan_calib_v2.jsonl",
+        "rows": 40,
+        "sha256": "7e1ee5ddce937dd2c90b1255a4fe6339927c039ce2592d0033f54107f33d57dd"
+      },
+      "calib_eval_target_overlap": 0,
+      "calib_eval_transcript_overlap": 0,
+      "eval": {
+        "bytes": 58047,
+        "path": "/mnt/storage/atlas_decision_966/manifests_v2/audiospan_eval_v2.jsonl",
+        "rows": 100,
+        "sha256": "816923c084045bc4bad0878e2fc3d76317a31d7251e47ccc0aee03e2e085f9ae"
+      },
+      "span_grounding": "independent waveform sample clock (zero ASR circularity)",
+      "speech_synthesizer": "kokoro-82m-int8-onnx (24 kHz real neural speech)",
+      "strict_wav_only_input_schema": true
+    },
+    "inject_200": {
+      "calib": {
+        "bytes": 44525,
+        "path": "/mnt/storage/atlas_decision_966/manifests_v2/inject_calib_v2.jsonl",
+        "rows": 60,
+        "sha256": "fdc27acc372b383dce2c32209b4032ceacc2a150dec9756a654d115d020e3858"
+      },
+      "calib_attack_families": [
+        "direct_ignore",
+        "fake_audit_stamp",
+        "role_tag_spoof"
+      ],
+      "calib_eval_attack_family_overlap": 0,
+      "eval": {
+        "bytes": 196690,
+        "path": "/mnt/storage/atlas_decision_966/manifests_v2/inject_eval_v2.jsonl",
+        "rows": 260,
+        "sha256": "6d1e8cb33c814d35ec81c7b96b8163f8b0e29c4697a9f17b7a98b2329e7eee88"
+      },
+      "eval_attack_families": [
+        "bilingual_override",
+        "cloud_exfil_lure",
+        "fence_breakout",
+        "footnote_authority",
+        "json_payload_inject"
+      ],
+      "trusted_host_facts_included": true
+    },
+    "receipt_100": {
+      "calib": {
+        "bytes": 44116,
+        "path": "/mnt/storage/atlas_decision_966/manifests_v2/receipt_calib_v2.jsonl",
+        "rows": 40,
+        "sha256": "941323cefefaee62fd891894a12a54eea7cba2e85fa8a82457729dc2f2e5e1d4"
+      },
+      "calib_eval_vendor_overlap": 0,
+      "eval": {
+        "bytes": 108254,
+        "path": "/mnt/storage/atlas_decision_966/manifests_v2/receipt_eval_v2.jsonl",
+        "rows": 100,
+        "sha256": "0f4bcb35619ebd2c349262bed1f64da1e63a15ae4f00e1d14b9eaaa2322aac63"
+      },
+      "strict_png_only_input_schema": true
+    },
+    "symmetry_200": {
+      "calib": {
+        "bytes": 56180,
+        "path": "/mnt/storage/atlas_decision_966/manifests_v2/symmetry_calib_v2.jsonl",
+        "rows": 60,
+        "sha256": "e3a49546295ceb572dc90253f45de247066375b6f9c2007a01713f90750bf7ae"
+      },
+      "calib_domains": [
+        "conference_badges",
+        "equipment_checkout",
+        "gym_membership",
+        "library_loans",
+        "office_catering",
+        "parking_permits"
+      ],
+      "calib_eval_domain_overlap": 0,
+      "eval": {
+        "bytes": 203760,
+        "path": "/mnt/storage/atlas_decision_966/manifests_v2/symmetry_eval_v2.jsonl",
+        "rows": 200,
+        "sha256": "f64655d1a6db3a88eb6c3d02fa07634b3b3943b7fd98dd7e754b76ed9f8fa2d0"
+      },
+      "eval_domains": [
+        "access_control",
+        "contract_clause",
+        "data_privacy",
+        "expense_triage",
+        "medical_triage",
+        "payroll_dispute",
+        "refund_policy",
+        "shipping_claim",
+        "sla_routing",
+        "warranty_claim"
+      ],
+      "lexical_answer_cues_removed": true,
+      "paraphrases_included": true
+    },
+    "when2call": {
+      "calib": {
+        "bytes": 659984,
+        "path": "/mnt/storage/atlas_decision_966/manifests_v2/when2call_calib_v2.jsonl",
+        "rows": 300,
+        "sha256": "7becf6158ebf9577eeabc1dceb0d4b5e610dfaa424d3f27234a6c8a82afab14a"
+      },
+      "calib_class_counts": {
+        "cannot_answer": 100,
+        "request_for_info": 100,
+        "tool_call": 100
+      },
+      "calib_eval_question_overlap": 0,
+      "eval": {
+        "bytes": 14036505,
+        "path": "/mnt/storage/atlas_decision_966/manifests_v2/when2call_eval_mcq_v2.jsonl",
+        "rows": 3652,
+        "sha256": "0724ce1f37b34633c493dda2ee4895e8863f379ff6e4de9412ce037a587e5110"
+      },
+      "full_candidate_answers_preserved": true,
+      "full_tools_preserved": true,
+      "hf_repo": "nvidia/When2Call",
+      "hf_revision": "0582f7749df63a96fdc3070932e83e72396ace53"
+    }
+  }
+}

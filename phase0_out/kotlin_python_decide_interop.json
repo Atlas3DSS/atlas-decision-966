@@ -1,0 +1,20 @@
+{
+  "schema_version": "atlas-decision-966-kotlin-python-interop/v1",
+  "live_http_post_v1_decide_ok": true,
+  "kotlin_decision": "REJECT",
+  "kotlin_abstained": false,
+  "python_canonical_probs_T1_75": [
+    0.230797,
+    0.25874,
+    0.316026,
+    0.194437
+  ],
+  "kotlin_canonical_probs_T1_75": [
+    0.230797,
+    0.25874,
+    0.316026,
+    0.194437
+  ],
+  "max_abs_prob_diff": 2.6269700001413376e-07,
+  "parity_passed": true
+}
