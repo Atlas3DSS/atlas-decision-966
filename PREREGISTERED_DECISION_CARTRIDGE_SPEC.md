@@ -1,7 +1,7 @@
-# Preregistered Spec (#966): `AtlasDecisionCartridge` & `POST /v1/decide` — Local Calibrated Omni-Modal Decision Engine
+# Preregistered Spec: `AtlasDecisionCartridge` & `POST /v1/decide` — Local Calibrated Omni-Modal Decision Engine
 
-**Status:** Phase 0 Preregistration Draft (live benchmark evaluation HELD pending Phase-0 implementation + `astartes-maxima` GO)  
-**Owner:** `android-agents` (designed for both desktop `ingine-serve` and on-device **Android/Voltron** `<200 ms` single-pass mobile decisions, aligned with `#963` `glm-integration` `/v1/embeddings` zero-KV prefill & `#964` `mecha-monkey` `AtlasCartridge v1`)  
+**Status:** Phase 0 Preregistration Draft (live benchmark evaluation HELD pending Phase-0 implementation + independent review GO)
+**Scope:** Designed for both desktop `ingine-serve` and on-device **Android/Voltron** `<200 ms` single-pass mobile decisions, aligned with `/v1/embeddings` zero-KV prefill and `AtlasCartridge v1`
 **Target Reference:** Liquid AI `d1.3-ultra` (`76.4` on Artificial Analysis Decision Index v2.1; single-pass calibrated decisions, top-k rankings, document/receipt/audio extraction, `[start_s, end_s]` audio spans, planted-instruction-as-data immunity, calibrated abstention)
 
 ---
@@ -14,12 +14,12 @@ Runs 100% locally on frozen `Inkling-2-Mini` / `Qwen3.8-27B` via `atlas-ingine` 
    - Uses single-pass prefill option-token `logprobs` (zero multi-token CoT decode latency) + fit-only temperature/Platt calibration (`ECE` & Brier/Decision Score optimized strictly on Fit) + explicit **`ABSTAIN / UNSURE`** threshold when calibrated confidence falls below the risk-adjusted floor.
    - **Order-Invariance Debiasing (`AA-Symmetry`):** Evaluates swapped/cyclic option orderings in one batched prefill GEMM and averages calibrated log-probabilities — mathematically eliminating option-order position bias.
 2. **Top-K & Full Rankings (`mode: "rank"`):**
-   - Produces strictly verified permutations / top-k sets via `#830` JSON-Schema FSM + deterministic host invariant checks (zero duplicate IDs, zero missing/invented candidates, exact cardinality `k`).
+   - Produces strictly verified permutations / top-k sets via JSON-Schema FSM + deterministic host invariant checks (zero duplicate IDs, zero missing/invented candidates, exact cardinality `k`).
 3. **Multimodal Typed Extraction (`mode: "extract"`):**
    - **Text / Long Reports / Tables / Scanned Receipts:** `Inkling-2-Mini` native GPU Vision + `0.19 GB` stripped `GOT-OCR2` cartridge for dense receipt/table text + deterministic `Fraction` currency/arithmetic & ISO-8601 locale-date normalizer (never trusts raw LLM arithmetic).
    - **Audio Numbers/Dates & `[start_s, end_s]` Time Spans (`mode: "audio_span"`):** `faster-whisper` (`word_timestamps=True`) + deterministic exact substring/date/number span alignment returning grounded `[start_s, end_s]` timestamps (zero hallucinated timestamps).
 4. **Planted-Instruction-as-Data Immunity:**
-   - Wraps untrusted document/OCR/ASR payloads in strict data-fence envelopes + **Host-Enforced Verified Ledger** contract gating (`#954`: `0/400` committed breaches) + optional `#965` `anti_cart` Pliny negative-space cartridge.
+   - Wraps untrusted document/OCR/ASR payloads in strict data-fence envelopes + **Host-Enforced Verified Ledger** contract gating (`0/400` committed breaches in the 500-turn multimodal suite) + optional `anti_cart` Pliny negative-space cartridge.
 
 ---
 
@@ -42,8 +42,8 @@ All calibration parameters (Platt temperature $T$, abstention threshold $\tau$) 
 
 ## 3. Execution Phases & Gates
 
-- **Phase 0 (Local Devbox — Design, Server/Client SDK, Benchmark Harness, & Unit Tests, `$0.00` Vast):**
-  - Build `atlas_decision_engine.py` (`POST /v1/decide` HTTP service/adapter wrapping `ingine-serve`, compatible with `#963` `/v1/embeddings` and `#964` `AtlasCartridge v1`), deterministic `Fraction`/date/ranking/audio-span verifiers, `When2Call` loader + frozen synthetic Symmetry/Inject/Receipt/AudioSpan manifests (`calib` vs `eval` SHA-256 pinned), and full CPU/mock unit tests.
-  - Route Phase 0 bundle + frozen manifests to `astartes-maxima` for Phase-1 live GPU GO.
-- **Phase 1 (Live GPU 3-Arm Benchmark — Devbox / Vast RTX 5090 / PRO 6000 after GO):**
+- **Phase 0 (Local Workstation — Design, Server/Client SDK, Benchmark Harness, and Unit Tests):**
+  - Build `atlas_decision_engine.py` (`POST /v1/decide` HTTP service/adapter wrapping `ingine-serve`, compatible with `/v1/embeddings` and `AtlasCartridge v1`), deterministic `Fraction`/date/ranking/audio-span verifiers, `When2Call` loader + frozen synthetic Symmetry/Inject/Receipt/AudioSpan manifests (`calib` vs `eval` SHA-256 pinned), and full CPU/mock unit tests.
+  - Route Phase 0 bundle and frozen manifests to independent review before Phase-1 live GPU evaluation.
+- **Phase 1 (Live GPU 3-Arm Benchmark — Local or Cloud RTX 5090 / RTX PRO 6000 after Review GO):**
   - Run matched Arms 1/2/3 on `Inkling-2-Mini` (and optional `Qwen3.8-27B` comparator), report exact Decision Score, ECE, symmetry flip rate, injection breach rate, receipt exact match, audio span IoU, and throughput (`decisions/sec` & `$/1M decisions`), attest all artifacts.

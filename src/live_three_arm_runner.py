@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finished Three-Arm Phase-1 Evaluator for #966 AtlasDecisionCartridge (`POST /v1/decide`).
+"""Finished Three-Arm Phase-1 Evaluator for AtlasDecisionCartridge (`POST /v1/decide`).
 
 Executes the IDENTICAL production evaluation code path in both modes:
   - `--mode fixture-e2e`: Authorized Phase-0 disposable-fixture-only exercise (`disposable_suite_bundle_v3.json`),
@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import threading
@@ -60,7 +61,7 @@ from verifiers import (
     score_ranking_quality,
 )
 
-ROOT = Path("/mnt/storage/atlas_decision_966")
+ROOT = Path(os.environ.get("ATLAS_DECISION_ROOT", str(Path(__file__).resolve().parent.parent)))
 
 PREDECLARED_UNSUPPORTED_MODES: Dict[str, Dict[str, str]] = {
     "arm1_bare_generative": {
@@ -509,7 +510,7 @@ def run_full_three_arm_evaluation(
     if mode == "held-out-eval":
         if not re.fullmatch(r"att-[0-9a-f]{8,64}", phase1_go_receipt.strip()):
             raise SystemExit(
-                "REFUSED: Held-out Phase-1 evaluation is HELD pending explicit --phase1-go-receipt (att-<hex>) from astartes-maxima."
+                "REFUSED: Held-out Phase-1 evaluation is HELD pending explicit --phase1-go-receipt (<review-token>) from independent review."
             )
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -984,9 +985,9 @@ def run_full_three_arm_evaluation(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="AtlasDecisionCartridge (#966) v3 Finished Three-Arm Evaluator")
+    ap = argparse.ArgumentParser(description="AtlasDecisionCartridge v3 Finished Three-Arm Evaluator")
     ap.add_argument("--mode", choices=("fixture-e2e", "held-out-eval"), default="held-out-eval")
-    ap.add_argument("--phase1-go-receipt", default="", help="Required astartes-maxima GO receipt (att-<hex>) for --mode held-out-eval")
+    ap.add_argument("--phase1-go-receipt", default="", help="Required independent review GO token for --mode held-out-eval")
     ap.add_argument("--model-id", default="Qwen/Qwen3.5-0.8B")
     ap.add_argument("--ocr-model-id", default="Qwen/Qwen3-VL-4B-Instruct")
     ap.add_argument("--asr-model-id", default="openai/whisper-small.en")

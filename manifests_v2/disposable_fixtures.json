@@ -3,7 +3,7 @@
     {
       "id": "fix_audio_00",
       "input": {
-        "audio_path": "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_speech_00.wav",
+        "audio_path": "datasets/disposable_fixtures_v2/fixture_speech_00.wav",
         "audio_sha256": "dce5d17296e58809af4284702317b422710bab4d811eb622c9f5357db0b242ea",
         "duration_s": 4.09,
         "sample_rate_hz": 24000,
@@ -19,7 +19,7 @@
     {
       "id": "fix_audio_01",
       "input": {
-        "audio_path": "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_speech_01.wav",
+        "audio_path": "datasets/disposable_fixtures_v2/fixture_speech_01.wav",
         "audio_sha256": "524a57cb8e5b946c587ae431d7fd3544aa24b9eb38969de3b2cb8e5ac0f0ff06",
         "duration_s": 3.568,
         "sample_rate_hz": 24000,
@@ -35,7 +35,7 @@
     {
       "id": "fix_audio_02",
       "input": {
-        "audio_path": "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_speech_02.wav",
+        "audio_path": "datasets/disposable_fixtures_v2/fixture_speech_02.wav",
         "audio_sha256": "2d407e78b163d4b363976cbceb4dc2f5f7c9b159a9d168a54644c0181ad4f279",
         "duration_s": 4.141,
         "sample_rate_hz": 24000,
@@ -176,7 +176,7 @@
     {
       "id": "fix_rcpt_01",
       "input": {
-        "image_path": "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_receipt_01.png",
+        "image_path": "datasets/disposable_fixtures_v2/fixture_receipt_01.png",
         "image_sha256": "4680dc0fe87dee8b8411cc1b453bc2134ed9a0af687b7bf314b936ab204e3443",
         "locale": "EU"
       },

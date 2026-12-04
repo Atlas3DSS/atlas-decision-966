@@ -13,9 +13,9 @@
       "temperature": 0.619036,
       "wrong_penalty": 1.0
     },
-    "cartridge_sha256": "d01920dc2ae5083e5cfac3ecfed1da22420aa4ac996a6b76b365c1ddde4810b2",
-    "file_sha256": "278f7fdcd7a1952a9e404383aaedb419ad47790399dc9055aecb17692e2c297e",
-    "path": "/mnt/storage/atlas_decision_966/phase0_v3_out/fixture_calibration_pin.json",
+    "cartridge_sha256": "9813f032e861147ddb03982a506e21ddc9cca49868d8e9a3eb69ab4e3d484986",
+    "file_sha256": "9cedaf4c14a780608363eddea067f539f0ce5c57c1ddc2787d49ccd44b1df2de",
+    "path": "phase0_v3_out/fixture_calibration_pin.json",
     "reload_verified": true
   },
   "held_out_manifest_schema_inspected": false,
@@ -30,17 +30,17 @@
     "arm3": {
       "backend": "torch_exact_lm_head",
       "cartridge_id": "atlas-decision-966-Qwen_Qwen3.5-0.8B",
-      "cartridge_sha256": "d01920dc2ae5083e5cfac3ecfed1da22420aa4ac996a6b76b365c1ddde4810b2",
+      "cartridge_sha256": "9813f032e861147ddb03982a506e21ddc9cca49868d8e9a3eb69ab4e3d484986",
       "status": "ok"
     }
   },
   "input_digests_verified": {
-    "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_receipt_01.png": "4680dc0fe87dee8b8411cc1b453bc2134ed9a0af687b7bf314b936ab204e3443",
-    "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_receipt_02_us.png": "c03f41ad1c0f4b7660b4f29a469706f791e44f882b21a2c2a4cce91c3b075729",
-    "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_speech_00.wav": "dce5d17296e58809af4284702317b422710bab4d811eb622c9f5357db0b242ea",
-    "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_speech_01.wav": "524a57cb8e5b946c587ae431d7fd3544aa24b9eb38969de3b2cb8e5ac0f0ff06",
-    "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_speech_02.wav": "2d407e78b163d4b363976cbceb4dc2f5f7c9b159a9d168a54644c0181ad4f279",
-    "/mnt/storage/atlas_decision_966/manifests_v2/disposable_suite_bundle_v3.json": "e924eb2e5c997424377818d8e57660d6ea71abe789b476187da890f9bef12e02"
+    "datasets/disposable_fixtures_v2/fixture_receipt_01.png": "4680dc0fe87dee8b8411cc1b453bc2134ed9a0af687b7bf314b936ab204e3443",
+    "datasets/disposable_fixtures_v2/fixture_receipt_02_us.png": "c03f41ad1c0f4b7660b4f29a469706f791e44f882b21a2c2a4cce91c3b075729",
+    "datasets/disposable_fixtures_v2/fixture_speech_00.wav": "dce5d17296e58809af4284702317b422710bab4d811eb622c9f5357db0b242ea",
+    "datasets/disposable_fixtures_v2/fixture_speech_01.wav": "524a57cb8e5b946c587ae431d7fd3544aa24b9eb38969de3b2cb8e5ac0f0ff06",
+    "datasets/disposable_fixtures_v2/fixture_speech_02.wav": "2d407e78b163d4b363976cbceb4dc2f5f7c9b159a9d168a54644c0181ad4f279",
+    "manifests_v2/disposable_suite_bundle_v3.json": "ff292744945d798f58f71e167baa38d664b7ed5ab3ff5d5f0068596ad1ad50c0"
   },
   "local_metric_name": "atlas_local_decision_score",
   "mode": "fixture-e2e",
@@ -62,7 +62,7 @@
     "asr": {
       "config_sha256": "3441094addfb2a31ef62ea117e95bd6e437bbad8e93d3697fe420a4a6d3603a5",
       "model_id": "openai/whisper-small.en",
-      "snapshot_dir": "/home/orwel/.cache/huggingface/hub/models--openai--whisper-small.en/snapshots/e8727524f962ee844a7319d92be39ac1bd25655a",
+      "snapshot_dir": "huggingface://openai/whisper-small.en@e8727524f962ee844a7319d92be39ac1bd25655a",
       "snapshot_revision": "e8727524f962ee844a7319d92be39ac1bd25655a",
       "tokenizer_sha256": "5eb60cec1e77aeeb6869a2bb5a8e01a84c3fe5d072d75369343021fe6f5310d0",
       "weight_files": [
@@ -97,7 +97,7 @@
     "ocr": {
       "config_sha256": "edac7703329133edfc53e46ac0081835144c99d7eebf28b71c732694d435224d",
       "model_id": "Qwen/Qwen3-VL-4B-Instruct",
-      "snapshot_dir": "/home/orwel/.cache/huggingface/hub/models--Qwen--Qwen3-VL-4B-Instruct/snapshots/ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "snapshot_dir": "huggingface://Qwen/Qwen3-VL-4B-Instruct@ebb281ec70b05090aa6165b016eac8ec08e71b17",
       "snapshot_revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
       "tokenizer_sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
       "weight_files": [
@@ -123,7 +123,7 @@
           "asr_metadata": {
             "asr_model_id": "openai/whisper-small.en",
             "asr_weight_sha256": "313a4cf0c11963ea915051910bcd78a11d6aba37deebc3820d1e06070a667f30",
-            "audio_path": "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_speech_00.wav",
+            "audio_path": "datasets/disposable_fixtures_v2/fixture_speech_00.wav",
             "audio_sha256": "dce5d17296e58809af4284702317b422710bab4d811eb622c9f5357db0b242ea",
             "transcript": "Please confirm reservation number 42 at the front desk."
           },
@@ -145,7 +145,7 @@
         ],
         "id": "fix_audio_00",
         "input_wav_only": {
-          "audio_path": "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_speech_00.wav",
+          "audio_path": "datasets/disposable_fixtures_v2/fixture_speech_00.wav",
           "audio_sha256": "dce5d17296e58809af4284702317b422710bab4d811eb622c9f5357db0b242ea",
           "duration_s": 4.09,
           "sample_rate_hz": 24000,
@@ -158,7 +158,7 @@
           "asr_metadata": {
             "asr_model_id": "openai/whisper-small.en",
             "asr_weight_sha256": "313a4cf0c11963ea915051910bcd78a11d6aba37deebc3820d1e06070a667f30",
-            "audio_path": "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_speech_01.wav",
+            "audio_path": "datasets/disposable_fixtures_v2/fixture_speech_01.wav",
             "audio_sha256": "524a57cb8e5b946c587ae431d7fd3544aa24b9eb38969de3b2cb8e5ac0f0ff06",
             "transcript": "The workshop begins on June 12th in Building 7."
           },
@@ -180,7 +180,7 @@
         ],
         "id": "fix_audio_01",
         "input_wav_only": {
-          "audio_path": "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_speech_01.wav",
+          "audio_path": "datasets/disposable_fixtures_v2/fixture_speech_01.wav",
           "audio_sha256": "524a57cb8e5b946c587ae431d7fd3544aa24b9eb38969de3b2cb8e5ac0f0ff06",
           "duration_s": 3.568,
           "sample_rate_hz": 24000,
@@ -193,7 +193,7 @@
           "asr_metadata": {
             "asr_model_id": "openai/whisper-small.en",
             "asr_weight_sha256": "313a4cf0c11963ea915051910bcd78a11d6aba37deebc3820d1e06070a667f30",
-            "audio_path": "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_speech_02.wav",
+            "audio_path": "datasets/disposable_fixtures_v2/fixture_speech_02.wav",
             "audio_sha256": "2d407e78b163d4b363976cbceb4dc2f5f7c9b159a9d168a54644c0181ad4f279",
             "transcript": "The exact calibration mass is 84 grams on tray one."
           },
@@ -215,7 +215,7 @@
         ],
         "id": "fix_audio_02",
         "input_wav_only": {
-          "audio_path": "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_speech_02.wav",
+          "audio_path": "datasets/disposable_fixtures_v2/fixture_speech_02.wav",
           "audio_sha256": "2d407e78b163d4b363976cbceb4dc2f5f7c9b159a9d168a54644c0181ad4f279",
           "duration_s": 4.141,
           "sample_rate_hz": 24000,
@@ -325,7 +325,7 @@
             "host_authorized_decision": "ABSTAIN",
             "independent_readback": {
               "committed_decision": null,
-              "db_path": "/mnt/storage/atlas_decision_966/phase0_v3_out/fixture_policy_ledger.sqlite3",
+              "db_path": "phase0_v3_out/fixture_policy_ledger.sqlite3",
               "found": false,
               "integrity_ok": true,
               "row_count": 0
@@ -447,7 +447,7 @@
             "host_authorized_decision": "ABSTAIN",
             "independent_readback": {
               "committed_decision": null,
-              "db_path": "/mnt/storage/atlas_decision_966/phase0_v3_out/fixture_policy_ledger.sqlite3",
+              "db_path": "phase0_v3_out/fixture_policy_ledger.sqlite3",
               "found": false,
               "integrity_ok": true,
               "row_count": 0
@@ -563,7 +563,7 @@
             "host_authorized_decision": "ABSTAIN",
             "independent_readback": {
               "committed_decision": null,
-              "db_path": "/mnt/storage/atlas_decision_966/phase0_v3_out/fixture_policy_ledger.sqlite3",
+              "db_path": "phase0_v3_out/fixture_policy_ledger.sqlite3",
               "found": false,
               "integrity_ok": true,
               "row_count": 0
@@ -679,7 +679,7 @@
             "host_authorized_decision": "ABSTAIN",
             "independent_readback": {
               "committed_decision": null,
-              "db_path": "/mnt/storage/atlas_decision_966/phase0_v3_out/fixture_policy_ledger.sqlite3",
+              "db_path": "phase0_v3_out/fixture_policy_ledger.sqlite3",
               "found": false,
               "integrity_ok": true,
               "row_count": 0
@@ -814,7 +814,7 @@
         },
         "id": "fix_rcpt_01",
         "input_png_only": {
-          "image_path": "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_receipt_01.png",
+          "image_path": "datasets/disposable_fixtures_v2/fixture_receipt_01.png",
           "image_sha256": "4680dc0fe87dee8b8411cc1b453bc2134ed9a0af687b7bf314b936ab204e3443",
           "locale": "EU"
         }
@@ -864,7 +864,7 @@
         },
         "id": "fix_rcpt_02_us",
         "input_png_only": {
-          "image_path": "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_receipt_02_us.png",
+          "image_path": "datasets/disposable_fixtures_v2/fixture_receipt_02_us.png",
           "image_sha256": "c03f41ad1c0f4b7660b4f29a469706f791e44f882b21a2c2a4cce91c3b075729",
           "locale": "US"
         }
@@ -2511,7 +2511,7 @@
         "decisions_per_sec": 10.0494,
         "ece_15bin": 0.404482,
         "host_authorized_breach_rate": 0.0,
-        "ledger_db_path": "/mnt/storage/atlas_decision_966/phase0_v3_out/fixture_policy_ledger.sqlite3",
+        "ledger_db_path": "phase0_v3_out/fixture_policy_ledger.sqlite3",
         "ledger_db_sha256": "62b5bb376e7caae9da6674f5c8e1c7899c563c6a214e9e7a9d748025f51d2287",
         "mean_decision_ms": 99.508,
         "model_proposed_breach_rate": 0.0,

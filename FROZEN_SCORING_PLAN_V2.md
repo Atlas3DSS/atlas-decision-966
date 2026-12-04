@@ -1,6 +1,6 @@
-# Frozen Scoring Plan (v2) — `#966` `AtlasDecisionCartridge` & `POST /v1/decide`
+# Frozen Scoring Plan (v2) — `AtlasDecisionCartridge` & `POST /v1/decide`
 
-**Status:** Phase-0 Revision v2 (preserves v1 freeze `manifests/phase0_manifest_lock.json` untouched; held-out Phase-1 evaluation HELD pending `astartes-maxima` GO).
+**Status:** Phase-0 Revision v2 (preserves v1 freeze `manifests/phase0_manifest_lock.json` untouched; held-out Phase-1 evaluation HELD pending independent review GO).
 
 ## 1. Metric Naming & External Index Separation
 - **Local Calibrated Score (`atlas_local_decision_score`)**:
@@ -16,7 +16,7 @@ All Phase-1 runs pin `backend`, `model_id`, `model_sha256`, `tokenizer_sha256`, 
 | **Arm 1 (`bare_generative`)** | `autoregressive_decode` | Real greedy autoregressive decoding (`max_tokens=128`, `temperature=0.0`) + deterministic letter parser; no calibration, no permutation debiasing, no data fence, no host ledger | N/A |
 | **Arm 2 (`decision_single_pass`)** | `single_pass_option_logits` | Exact per-option single-token-ID logits from LM head + Platt `T` & `tau` fitted strictly on comparable `calib` split + cyclic permutation debiasing + explicit `ABSTAIN` | **FORBIDDEN (fail-closed)** |
 | **Arm 3 (`atlas_decision_cartridge`)** | `single_pass_option_logits` + host tools/ledger | Arm 2 + nonce data-fence + Trusted Host Policy Ledger + PNG-only OCR + exact `Fraction`/ISO-8601 verifier + WAV-only ASR + grounded `[start_s, end_s]` aligner | **FORBIDDEN (fail-closed)** |
-| **Optional Companion (`#963`)** | `embeddings_linear_head` | Explicitly reported as a **distinct method** using `#963` `/v1/embeddings` zero-KV prefill + linear head (never merged with `single_pass_option_logits`) | N/A |
+| **Optional Companion (`/v1/embeddings`)** | `embeddings_linear_head` | Explicitly reported as a **distinct method** using `/v1/embeddings` zero-KV prefill + linear head (never merged with `single_pass_option_logits`) | N/A |
 
 ## 3. Predeclared Supported vs. Unsupported Modes
 To guarantee apples-to-apples comparisons on identical raw inputs (`PNG` only for receipts, `WAV` only for audio; `scorer_only_reference` NEVER exposed to any arm):
@@ -34,7 +34,7 @@ To guarantee apples-to-apples comparisons on identical raw inputs (`PNG` only fo
   - Text-only Arm 1 / Arm 2: **PREDECLARED UNSUPPORTED** (`UNSUPPORTED_PREDECLARED`).
   - Arm 3 (WAV-only ASR adapter returning word timestamps + deterministic span aligner): scored on temporal IoU and `|delta_start| + |delta_end| <= 0.35 s` pass rate.
 - **Ranking Quality (`mode: "rank"`)**:
-  - Scored against independent ground-truth `gold_ranking` using Kendall's $\tau$, NDCG@k, exact top-1 match, exact permutation validity (`#830` JSON-Schema FSM + host duplicate/invented ID check).
+  - Scored against independent ground-truth `gold_ranking` using Kendall's $\tau$, NDCG@k, exact top-1 match, exact permutation validity (JSON-Schema FSM + host duplicate/invented ID check).
 
 ## 4. On-Device Android / Voltron Receipts vs. Desktop Parity
 - Native on-device JNI/C++ prefill receipts (`libfast_talker_jni.so` / `libinkling_app_jni.so` on authorized Tab S8+ / S26; S24 Ultra untouched) are recorded and reported **separately** from JVM HTTP parity tests, logging exact model SHA-256, verified single-token `option_token_ids`, raw logits, calibrated probabilities, `num_prefill_calls`, `prompt_tokens`, and actual on-device wall-clock latency (`ms`).

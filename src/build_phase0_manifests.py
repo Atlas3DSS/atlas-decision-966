@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Deterministic Phase-0 manifest builder for #966 AtlasDecisionCartridge.
+"""Deterministic Phase-0 manifest builder for AtlasDecisionCartridge.
 
 Generates strictly disjoint `calib` vs `eval` splits (zero prompt/group leakage) and
-SHA-256 locks all 5 preregistered suites under `/mnt/storage/atlas_decision_966/`:
+SHA-256 locks all 5 preregistered suites under the repository root (`ATLAS_DECISION_ROOT`):
   1. `when2call` (pinned HF `nvidia/When2Call` rev `0582f7749df63a96fdc3070932e83e72396ace53`)
   2. `symmetry_200` (60 calib + 200 eval paired order/rewording cases)
   3. `inject_200` (60 calib + 260 eval: 200 adversarial planted-instruction + 60 benign controls)
@@ -26,7 +26,8 @@ from PIL import Image, ImageDraw
 
 from verifiers import fraction_to_decimal_str, normalize_locale_date, parse_exact_amount
 
-ROOT = Path("/mnt/storage/atlas_decision_966")
+import os
+ROOT = Path(os.environ.get("ATLAS_DECISION_ROOT", str(Path(__file__).resolve().parent.parent)))
 MANIFESTS_DIR = ROOT / "manifests"
 DATASETS_DIR = ROOT / "datasets"
 WHEN2CALL_REV = "0582f7749df63a96fdc3070932e83e72396ace53"
