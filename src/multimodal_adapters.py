@@ -1,4 +1,4 @@
-"""Real PNG-only OCR and WAV-only ASR adapters for #966 AtlasDecisionCartridge.
+"""Real PNG-only OCR and WAV-only ASR adapters for AtlasDecisionCartridge.
 
 Strict input-isolation invariant:
   - `WhisperWavOnlyAsrAdapter.transcribe_wav(audio_path)` reads ONLY the raw `.wav` file

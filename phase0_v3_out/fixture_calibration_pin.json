@@ -5,7 +5,7 @@
   "asr_engine_id": "openai/whisper-small.en",
   "base_model_id": "Qwen/Qwen3.5-0.8B",
   "bias": null,
-  "calib_manifest_sha256": "e924eb2e5c997424377818d8e57660d6ea71abe789b476187da890f9bef12e02",
+  "calib_manifest_sha256": "ff292744945d798f58f71e167baa38d664b7ed5ab3ff5d5f0068596ad1ad50c0",
   "calib_metrics": {
     "abstain_threshold": 0.75,
     "calib_rows": 12,
@@ -20,7 +20,7 @@
   },
   "cart_kind": "decision_calibrator",
   "cartridge_id": "atlas-decision-966-Qwen_Qwen3.5-0.8B",
-  "cartridge_sha256": "d01920dc2ae5083e5cfac3ecfed1da22420aa4ac996a6b76b365c1ddde4810b2",
+  "cartridge_sha256": "9813f032e861147ddb03982a506e21ddc9cca49868d8e9a3eb69ab4e3d484986",
   "embeddings_endpoint": "/v1/embeddings",
   "enable_data_fence": true,
   "enable_verified_ledger_gate": true,

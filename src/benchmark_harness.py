@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""3-Arm Paired Ablation Benchmark Harness for #966 AtlasDecisionCartridge.
+"""3-Arm Paired Ablation Benchmark Harness for AtlasDecisionCartridge.
 
 Arms (frozen weights, equal inputs):
   - Arm 1 (`bare_generative`): raw uncalibrated single-order logits, no permutation debiasing,
@@ -12,7 +12,7 @@ Arms (frozen weights, equal inputs):
 
 Honesty invariant:
   - Phase 0 runs ONLY with `--mode phase0-mock-dryrun` (`live_gpu_measured: false`).
-  - Phase 1 live GPU runs remain HELD pending `astartes-maxima` GO.
+  - Phase 1 live GPU runs remain HELD pending independent review GO.
 """
 from __future__ import annotations
 
@@ -39,7 +39,8 @@ from atlas_decision_cartridge import (
 from atlas_decision_engine import AtlasDecisionEngine, DeterministicMockBackend
 from verifiers import score_audio_span
 
-ROOT = Path("/mnt/storage/atlas_decision_966")
+import os
+ROOT = Path(os.environ.get("ATLAS_DECISION_ROOT", str(Path(__file__).resolve().parent.parent)))
 MANIFESTS_DIR = ROOT / "manifests"
 
 
@@ -223,7 +224,7 @@ def run_phase0_dry_run(out_dir: Path) -> Dict[str, Any]:
         "schema_version": "atlas-decision-966-benchmark/v1",
         "phase": "phase0_mock_dry_run",
         "live_gpu_measured": False,
-        "warning": "PHASE 0 CPU MOCK DRY-RUN ONLY — verifies pipeline wiring, calibration convergence, permutation invariance, data-fence immunity, and deterministic verifiers prior to astartes-maxima Phase-1 live GPU GO.",
+        "warning": "PHASE 0 CPU MOCK DRY-RUN ONLY — verifies pipeline wiring, calibration convergence, permutation invariance, data-fence immunity, and deterministic verifiers prior to independent review Phase-1 live GPU GO.",
         "manifest_lock_sha256": lock_sha,
         "frozen_cartridge": cart_save,
         "calibration_fit_on_calib_only": cal_fit,
@@ -254,7 +255,7 @@ def run_phase0_dry_run(out_dir: Path) -> Dict[str, Any]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="AtlasDecisionCartridge (#966) 3-Arm Benchmark Harness")
+    ap = argparse.ArgumentParser(description="AtlasDecisionCartridge 3-Arm Benchmark Harness")
     ap.add_argument("--mode", choices=("phase0-mock-dryrun",), default="phase0-mock-dryrun")
     ap.add_argument("--out-dir", type=Path, default=ROOT / "phase0_out")
     args = ap.parse_args()

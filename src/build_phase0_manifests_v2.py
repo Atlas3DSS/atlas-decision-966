@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Hash-pinned Phase-0 Revision v2 manifest builder for #966 AtlasDecisionCartridge.
+"""Hash-pinned Phase-0 Revision v2 manifest builder for AtlasDecisionCartridge.
 
 Preserves v1 `manifests/phase0_manifest_lock.json` untouched and writes `manifests_v2/`
-addressing every astartes-maxima Phase-0 review requirement:
+addressing every Phase-0 independent review requirement:
   1. When2Call v2: FULL tool definitions & FULL candidate answers (zero truncation) in
      both eval (3,652) and calib (300 balanced from train_pref/train_sft, 0 overlap).
   2. Symmetry-200 v2: Truly disjoint domain & template pools (6 calib-only vs 10 eval-only),
@@ -36,10 +36,11 @@ from PIL import Image, ImageDraw, ImageFont
 
 from verifiers import fraction_to_decimal_str, normalize_locale_date
 
-ROOT = Path("/mnt/storage/atlas_decision_966")
+import os
+ROOT = Path(os.environ.get("ATLAS_DECISION_ROOT", str(Path(__file__).resolve().parent.parent)))
 MANIFESTS_V2 = ROOT / "manifests_v2"
 DATASETS_DIR = ROOT / "datasets"
-KOKORO_DIR = Path("/home/orwel/dev_genius/engines/inkling-android/models_staging/kokoro-82m-onnx")
+KOKORO_DIR = Path(os.environ.get("KOKORO_ONNX_DIR", str(ROOT / "models" / "kokoro-82m-onnx")))
 WHEN2CALL_REV = "0582f7749df63a96fdc3070932e83e72396ace53"
 SEED = 20261128
 

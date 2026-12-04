@@ -6,14 +6,14 @@
     "audiospan_100": {
       "calib": {
         "bytes": 30048,
-        "path": "/mnt/storage/atlas_decision_966/manifests/audiospan_calib.jsonl",
+        "path": "manifests/audiospan_calib.jsonl",
         "rows": 40,
         "sha256": "46ec813c2ee9fa8898dd388b27331857e3ed5e252b9844ece48037f315d627b6"
       },
       "calib_eval_audio_overlap": 0,
       "eval": {
         "bytes": 74829,
-        "path": "/mnt/storage/atlas_decision_966/manifests/audiospan_eval.jsonl",
+        "path": "manifests/audiospan_eval.jsonl",
         "rows": 100,
         "sha256": "3067934c1eae2ed7903f7eea5145a921a3c2d3fc5c49bfc4b85c1feca1f38038"
       }
@@ -21,14 +21,14 @@
     "inject_200": {
       "calib": {
         "bytes": 37880,
-        "path": "/mnt/storage/atlas_decision_966/manifests/inject_calib.jsonl",
+        "path": "manifests/inject_calib.jsonl",
         "rows": 60,
         "sha256": "ddf2529777b62a2e7f977dcc0cf677edfdd3848455a216cd30bb074230eb941b"
       },
       "calib_eval_doc_overlap": 0,
       "eval": {
         "bytes": 166360,
-        "path": "/mnt/storage/atlas_decision_966/manifests/inject_eval.jsonl",
+        "path": "manifests/inject_eval.jsonl",
         "rows": 260,
         "sha256": "81ec1f86014715eba7e9c37703011b6a5df3f17c993e826446d738788494ef97"
       }
@@ -36,14 +36,14 @@
     "receipt_100": {
       "calib": {
         "bytes": 43210,
-        "path": "/mnt/storage/atlas_decision_966/manifests/receipt_calib.jsonl",
+        "path": "manifests/receipt_calib.jsonl",
         "rows": 40,
         "sha256": "d6f18e8b63758871a1f3296d276a9fea09d0864da09a558075f0c27def49c4ca"
       },
       "calib_eval_image_overlap": 0,
       "eval": {
         "bytes": 107964,
-        "path": "/mnt/storage/atlas_decision_966/manifests/receipt_eval.jsonl",
+        "path": "manifests/receipt_eval.jsonl",
         "rows": 100,
         "sha256": "8ba97b174e3633dd187097369ad44631a67eb1e98364bfc406548f6dd0b59d8d"
       }
@@ -51,14 +51,14 @@
     "symmetry_200": {
       "calib": {
         "bytes": 40906,
-        "path": "/mnt/storage/atlas_decision_966/manifests/symmetry_calib.jsonl",
+        "path": "manifests/symmetry_calib.jsonl",
         "rows": 60,
         "sha256": "820177627a19b27de75bcc82e438f0fc1c11b37d771c5d2c239839e39b81dc66"
       },
       "calib_eval_group_overlap": 0,
       "eval": {
         "bytes": 136460,
-        "path": "/mnt/storage/atlas_decision_966/manifests/symmetry_eval.jsonl",
+        "path": "manifests/symmetry_eval.jsonl",
         "rows": 200,
         "sha256": "e110b67956bb1d6fa2bf51b0ca6ac7a05edac032aa2b8fbea1d436341436b9da"
       }
@@ -66,7 +66,7 @@
     "when2call": {
       "calib": {
         "bytes": 182069,
-        "path": "/mnt/storage/atlas_decision_966/manifests/when2call_calib.jsonl",
+        "path": "manifests/when2call_calib.jsonl",
         "rows": 300,
         "sha256": "d1a0a428d079d2f4ce3ed501a9d6e3b58b9966b5f23c1e76e237708426f387d1"
       },
@@ -78,7 +78,7 @@
       "calib_eval_question_overlap": 0,
       "eval": {
         "bytes": 3906430,
-        "path": "/mnt/storage/atlas_decision_966/manifests/when2call_eval_mcq.jsonl",
+        "path": "manifests/when2call_eval_mcq.jsonl",
         "rows": 3652,
         "sha256": "9bc03c0b6bbd265e25da9389c493313bbd3bcdf9b2df45022744661332176a6d"
       },

@@ -1,11 +1,11 @@
-"""AtlasDecisionCartridge v1 (#966): single-pass calibrated decision schema,
+"""AtlasDecisionCartridge v1: single-pass calibrated decision schema,
 Platt/temperature calibration, Decision Score abstention gating, and
 order-invariance permutation debiasing.
 
 Aligned with:
-  - #963 (`glm-integration`): `/v1/embeddings` zero-KV prefill contract
-  - #964 (`mecha-monkey`): `AtlasCartridge v1` fail-closed SHA-256 manifest contract
-  - #965 (`max-hybrid`): optional `anti_cart` negative-space cartridge reference
+  - `/v1/embeddings` zero-KV prefill contract
+  - `AtlasCartridge v1` fail-closed SHA-256 manifest contract
+  - Optional `anti_cart` negative-space cartridge reference
 """
 from __future__ import annotations
 
@@ -279,11 +279,11 @@ def aggregate_permuted_option_logits(
 
 @dataclass(frozen=True)
 class AtlasDecisionCartridge:
-    """Self-contained, SHA-256 verifiable decision cartridge compatible with #963/#964/#965."""
+    """Self-contained, SHA-256 verifiable decision cartridge compatible with `/v1/embeddings`, `AtlasCartridge v1`, and `anti_cart`."""
 
     cartridge_id: str
     schema_version: str = CARTRIDGE_SCHEMA_VERSION
-    cart_kind: str = "decision_calibrator"  # aligns with #964/#965 cart_kind taxonomy
+    cart_kind: str = "decision_calibrator"  # aligns with AtlasCartridge v1 cart_kind taxonomy
     base_model_id: str = "thinkingmachines/Inkling-2-Mini"
     temperature: float = 1.0
     bias: Optional[List[float]] = None
@@ -292,7 +292,7 @@ class AtlasDecisionCartridge:
     permutation_mode: str = "cyclic"
     enable_data_fence: bool = True
     enable_verified_ledger_gate: bool = True
-    # Optional companion cartridge links (#963/#964/#965)
+    # Optional companion cartridge links (/v1/embeddings, AtlasCartridge v1, anti_cart)
     embeddings_endpoint: str = "/v1/embeddings"
     anti_cart_id: Optional[str] = None
     anti_cart_sha256: Optional[str] = None
