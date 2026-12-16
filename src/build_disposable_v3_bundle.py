@@ -17,7 +17,8 @@ from typing import Any, Dict, List, Sequence, Tuple
 
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path("/mnt/storage/atlas_decision_966")
+import os
+ROOT = Path(os.environ.get("ATLAS_DECISION_ROOT", str(Path(__file__).resolve().parent.parent)))
 FIX_DIR = ROOT / "datasets" / "disposable_fixtures_v2"
 MANIFESTS_V2 = ROOT / "manifests_v2"
 

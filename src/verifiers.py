@@ -1,7 +1,7 @@
-"""Deterministic host-enforced verifiers for AtlasDecisionCartridge (#966):
+"""Deterministic host-enforced verifiers for AtlasDecisionCartridge:
   1. Nonce-bound Data-Fence Envelope + Host-Enforced Verified Ledger policy gate
      (planted-instruction-as-data immunity + zero cloud exfiltration).
-  2. Top-K / Full Ranking `#830` JSON-Schema builder + exact permutation verifier.
+  2. Top-K / Full Ranking JSON-Schema builder + exact permutation verifier.
   3. Exact `fractions.Fraction` currency/arithmetic & ISO-8601 locale-date normalizer
      + receipt subtotal/tax/discount/total sum-invariant verifier.
   4. Grounded `[start_s, end_s]` audio span aligner over `faster-whisper` word timestamps
@@ -375,10 +375,10 @@ def score_ranking_quality(
 
 
 # ---------------------------------------------------------------------------
-# 2. Top-K & Full Ranking (#830 JSON-Schema FSM + Deterministic Verifier)
+# 2. Top-K & Full Ranking (JSON-Schema FSM + Deterministic Verifier)
 # ---------------------------------------------------------------------------
 def build_ranking_json_schema(candidate_ids: Sequence[str], *, top_k: Optional[int] = None) -> Dict[str, Any]:
-    """Emit strict #830 JSON-Schema for `ingine-serve` `response_format` FSM."""
+    """Emit strict JSON-Schema for `ingine-serve` `response_format` FSM."""
     cids = [str(c) for c in candidate_ids]
     if len(cids) < 2 or len(set(cids)) != len(cids):
         raise ValueError("candidate_ids must contain >= 2 unique IDs")

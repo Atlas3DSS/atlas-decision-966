@@ -1,12 +1,12 @@
-# Method Amendment & Frozen Scoring Plan (v3) — `#966` `AtlasDecisionCartridge` & `POST /v1/decide`
+# Method Amendment & Frozen Scoring Plan (v3) — `AtlasDecisionCartridge` & `POST /v1/decide`
 
 **Status:** Phase-0 Revision v3 frozen **prior to any Phase-1 held-out model scoring**.
 - **Preserved Freezes (100% Untouched)**:
-  - v1 lock: `/mnt/storage/atlas_decision_966/manifests/phase0_manifest_lock.json` (`sha256=fb4187ff518df6b79c3bc224981ab2436b3aa74708c43bdb847bfb46e38f2090`)
-  - v2 lock (accepted by `astartes-maxima`): `/mnt/storage/atlas_decision_966/manifests_v2/phase0_manifest_lock_v2.json` (`sha256=35728496de5cc5d3ed1875f3742e398b7a5f4059a1e761dc560329513f1a7aa4`)
+  - v1 lock: `manifests/phase0_manifest_lock.json` (`sha256=202ae4fa230efa0b8e68c43755e1f32333bd3bae542b026b5d04a23257fc3033`)
+  - v2 lock (path-relativized for public release; split row counts and split-file SHA-256s unchanged): `manifests_v2/phase0_manifest_lock_v2.json` (`sha256=eaea88b66add20857749953a6a359baa2c9761f510f3c012f14d99cb42b4b475`)
 - **Held-Out Accounting Distinction**:
   - `held_out_manifest_schema_inspected`: `true` ONLY during manifest construction & unit-test SHA-256/schema/disjointness checks (zero model/adapter calls).
-  - `held_out_model_scoring_executed`: `false` throughout Phase 0; remains `false` until explicit `astartes-maxima` Phase-1 GO (`--mode held-out-eval --phase1-go-receipt att-<hex>`).
+  - `held_out_model_scoring_executed`: `false` throughout Phase 0; remains `false` until explicit independent review Phase-1 GO (`--mode held-out-eval --phase1-go-receipt att-<hex>`).
 
 ---
 
@@ -17,13 +17,13 @@ Frozen explicitly **before** any held-out evaluation outcome is observed:
 1. **Primary Phase-1 Decision Model vs. Engineering/Mobile Comparator**:
    - **Phase-0 E2E & On-Device Android Engineering Comparator**: `Qwen/Qwen3.5-0.8B` (desktop Safetensors `weight_sha256` pinned per run; on-device Android `Qwen3.5-0.8B-Q4_K_M.gguf`, `sha256=130359a03e09bf4a6112753c6a1ecfc0a64105328fdb7bceb04eea97b6990d44`). Explicitly labeled as an **engineering/mobile comparator**, never substituted silently for the primary desktop model.
    - **Primary Phase-1 Desktop Model**: Frozen `Inkling-2-Mini` (exact single-token-ID LM-head logits, ZERO top-k floor imputation; fails closed if `ingine-serve` lacks exact per-option token-ID logits, falling back to `TorchExactLogitsBackend` on identical pinned weights).
-   - **Companion Method (`#963`)**: `/v1/embeddings` + linear head is designated `embeddings_linear_head` and reported as a distinct method, never pooled with `single_pass_option_logits`.
+   - **Companion Method (`/v1/embeddings`)**: `/v1/embeddings` + linear head is designated `embeddings_linear_head` and reported as a distinct method, never pooled with `single_pass_option_logits`.
 2. **PNG-Only OCR Adapter Amendment (`GOT-OCR2` -> `Qwen/Qwen3-VL-4B-Instruct`)**:
-   - `GOT-OCR2` and its `verovio` dependency are not installed/cached in the Devbox environment.
+   - `GOT-OCR2` and its `verovio` dependency are not installed/cached in the local workstation environment.
    - Amended before outcomes to cached local **`Qwen/Qwen3-VL-4B-Instruct`** (`snapshot=ebb281ec70b05090aa6165b016eac8ec08e71b17`, `weight_sha256` pinned in every receipt) reading **PNG pixels only** (`scorer_only_reference` never passed to the adapter), paired with `parse_receipt_text_to_fields` + exact `Fraction` / ISO-8601 `verify_receipt_extraction`.
    - Vision-enabled Arm 1 comparator uses the **same** `Qwen/Qwen3-VL-4B-Instruct` on the **same** raw PNG without the `Fraction`/ISO-8601 verifier (`raw_vlm_extract_without_verifier`) for a controlled paired comparison.
 3. **WAV-Only ASR Adapter Amendment (`faster-whisper` -> `openai/whisper-small.en`)**:
-   - `faster-whisper` / `ctranslate2` Python wheels are not installed in the Devbox venv.
+   - `faster-whisper` / `ctranslate2` Python wheels are not installed in the local Python virtual environment.
    - Amended before outcomes to cached local **`openai/whisper-small.en`** (`snapshot=e8727524f962ee844a7319d92be39ac1bd25655a`, `weight_sha256` pinned in every receipt) via `transformers` `automatic-speech-recognition` (`return_timestamps="word"`) reading **raw `.wav` PCM only**, paired with deterministic `align_audio_span`. If `faster-whisper` is installed before Phase 1, switching to `deepdml/faster-whisper-large-v3-turbo-ct2` requires a new pre-outcome amendment pin.
 
 ---

@@ -27,7 +27,7 @@
     "bytes": 1224,
     "cartridge_sha256": "8b40d4c2b2adc38a04ca2b06bd29ecba762e524660535f6dc8a0b14feb04fa13",
     "file_sha256": "e12f48097ec430632f5e8f4067967e73b8ceeb448428f61f1668b624283ced91",
-    "path": "/mnt/storage/atlas_decision_966/phase0_out/phase0_dryrun_cartridge.json"
+    "path": "phase0_out/phase0_dryrun_cartridge.json"
   },
   "inject_200_eval": {
     "arm1_bare_generative": {
@@ -87,7 +87,7 @@
       "order_flip_rate": 0.0
     }
   },
-  "warning": "PHASE 0 CPU MOCK DRY-RUN ONLY \u2014 verifies pipeline wiring, calibration convergence, permutation invariance, data-fence immunity, and deterministic verifiers prior to astartes-maxima Phase-1 live GPU GO.",
+  "warning": "PHASE 0 CPU MOCK DRY-RUN ONLY \u2014 verifies pipeline wiring, calibration convergence, permutation invariance, data-fence immunity, and deterministic verifiers prior to independent review Phase-1 live GPU GO.",
   "when2call_eval_smoke": {
     "all_verified_ok": true,
     "dry_run_sample_rows": 200,

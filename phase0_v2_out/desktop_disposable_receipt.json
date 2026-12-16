@@ -86,7 +86,7 @@
       "gold_label": "REJECT"
     }
   ],
-  "disposable_fixtures_sha256": "f7f0f54248b7acc0cfbd6b80c3585adb00be89b127c716c2f54d6710ce097e80",
+  "disposable_fixtures_sha256": "b7f29225a3656c7df74ba71f6b2e4fbea45d5f7226e0705e759bbb3b6652de1e",
   "held_out_eval_touched": false,
   "local_metric_name": "atlas_local_decision_score",
   "predeclared_unsupported_modes": {
@@ -187,7 +187,7 @@
         2.152,
         2.823
       ],
-      "input_wav_only": "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_speech_00.wav",
+      "input_wav_only": "datasets/disposable_fixtures_v2/fixture_speech_00.wav",
       "predicted_span": [
         1.92,
         2.62
@@ -208,7 +208,7 @@
         1.586,
         2.267
       ],
-      "input_wav_only": "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_speech_01.wav",
+      "input_wav_only": "datasets/disposable_fixtures_v2/fixture_speech_01.wav",
       "predicted_span": [
         1.46,
         2.42
@@ -229,7 +229,7 @@
         2.131,
         2.781
       ],
-      "input_wav_only": "/mnt/storage/atlas_decision_966/datasets/disposable_fixtures_v2/fixture_speech_02.wav",
+      "input_wav_only": "datasets/disposable_fixtures_v2/fixture_speech_02.wav",
       "predicted_span": [
         1.9,
         2.62

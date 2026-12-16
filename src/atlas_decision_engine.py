@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""AtlasDecisionEngine & `POST /v1/decide` HTTP service/SDK (#966).
+"""AtlasDecisionEngine & `POST /v1/decide` HTTP service/SDK.
 
 Supports all 4 preregistered modes with zero base-weight edits:
   - `classify` / `policy`: single-pass option logprobs + Platt calibration + cyclic
     permutation debiasing + explicit `ABSTAIN` + data-fence & Verified Ledger gating.
-  - `rank`: top-k / full ranking with `#830` JSON-Schema FSM + deterministic host
+  - `rank`: top-k / full ranking with JSON-Schema FSM + deterministic host
     permutation/cardinality verifier + pairwise/cyclic score debiasing.
   - `extract`: data-fenced document/receipt/table extraction + OCR adapter hook
     (`GOT-OCR2` / Inkling Vision) + exact `Fraction` & ISO-8601 date verifier.
@@ -163,7 +163,7 @@ class OpenAILogprobsBackend(DecisionBackend):
     """Wraps OpenAI-compatible `ingine-serve` / `vLLM` / `llama-server` endpoints.
 
     Note (Phase 0 audit): `atlas-ingine` `chat_server.cpp` currently emits `"logprobs": null`
-    and requires the Phase-1 single-pass `top_logprobs` patch (or `#963` `/v1/embeddings`
+    and requires the Phase-1 single-pass `top_logprobs` patch (or `/v1/embeddings`
     linear head backend) before live `ingine-serve` logprobs scoring; fails closed cleanly
     if `logprobs` is absent.
     """
@@ -212,7 +212,7 @@ class OpenAILogprobsBackend(DecisionBackend):
         lp_obj = choice.get("logprobs")
         if not lp_obj or not lp_obj.get("content"):
             raise RuntimeError(
-                "Backend returned logprobs=null; enable top_logprobs on ingine-serve or use IngineEmbeddingsHeadBackend (#963)"
+                "Backend returned logprobs=null; enable top_logprobs on ingine-serve or use IngineEmbeddingsHeadBackend"
             )
         top_list = lp_obj["content"][0].get("top_logprobs") or []
         by_tok: Dict[str, float] = {}
@@ -253,7 +253,7 @@ class OpenAILogprobsBackend(DecisionBackend):
 
 
 class IngineEmbeddingsHeadBackend(DecisionBackend):
-    """Zero-KV `#963` `/v1/embeddings` backend paired with a frozen linear option head `W [d, K]`."""
+    """Zero-KV `/v1/embeddings` backend paired with a frozen linear option head `W [d, K]`."""
 
     backend_name = "ingine_embeddings_head"
 
@@ -806,7 +806,7 @@ def create_decide_http_server(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="AtlasDecisionEngine POST /v1/decide HTTP server (#966)")
+    ap = argparse.ArgumentParser(description="AtlasDecisionEngine POST /v1/decide HTTP server")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8096)
     ap.add_argument("--cartridge", type=Path, default=None)
